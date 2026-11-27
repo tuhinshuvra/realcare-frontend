@@ -1,6 +1,6 @@
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import DoctorsList from '@/components/modules/Consultation/DoctorsList';
-import { getDoctors } from './_actions';
+import { getDoctors } from '@/services/doctor.services';
 import { Suspense } from 'react';
 
 const ConsultationPage = async () => {

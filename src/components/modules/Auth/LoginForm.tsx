@@ -1,8 +1,8 @@
-"use client"
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client"
 import { loginAction } from "@/app/(commonlayout)/(authRouteGroup)/login/_action";
-import AppField from "@/components/shared/form/appFields";
-import AppSubmitButton from "@/components/shared/form/appSubmitButton";
+import AppField from "@/components/shared/form/AppFields";
+import AppSubmitButton from "@/components/shared/form/AppSubmitButton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,14 +13,18 @@ import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-const LoginForm = () => {
+interface LoginFormProps {
+    redirectPath?: string;
+}
+
+const LoginForm = ({ redirectPath }: LoginFormProps) => {
     // const queryClient = useQueryClient();
 
     const [serverError, setServerError] = useState<string | null>(null);
     const [showPassword, setShowPassword] = useState(false);
 
     const { mutateAsync, isPending } = useMutation({
-        mutationFn: (payload: ILoginPayload) => loginAction(payload),
+        mutationFn: (payload: ILoginPayload) => loginAction(payload, redirectPath),
     })
 
     const form = useForm({
@@ -44,7 +48,6 @@ const LoginForm = () => {
             }
         }
     })
-
     return (
         <Card className="w-full max-w-md mx-auto shadow-md">
             <CardHeader className="text-center">

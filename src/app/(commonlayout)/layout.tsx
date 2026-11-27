@@ -1,9 +1,8 @@
 
 
-export default function CommomLayout({ children }: LayoutProps<"/">) {
+export default function CommonLayout({ children }: LayoutProps<"/">) {
     return (
         <>
-            Common Layout
             {children}
         </>
     );
