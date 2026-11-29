@@ -6,8 +6,9 @@ import DashboardNavbarContent from "./DashboardNavbarContent";
 
 const DashboardNavbar = async () => {
     const userInfo = await getUserInfo();
-    const navItems: NavSection[] = getNavItemsByRole(userInfo.role);
-    const dashboardHome = getDefaultDashboardRoute(userInfo.role);
+    // console.log("User Info : ", userInfo);
+    const navItems: NavSection[] = getNavItemsByRole(userInfo?.role);
+    const dashboardHome = getDefaultDashboardRoute(userInfo?.role);
 
     return (
         <DashboardNavbarContent

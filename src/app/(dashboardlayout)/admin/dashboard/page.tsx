@@ -16,7 +16,7 @@ const AdminDashboardPage = async () => {
 
     const dashboardData = queryClient.getQueryData(["admin-dashboard-data"]) as ApiResponse<IAdminDashboardData>;
 
-    console.log(dashboardData.data, "Dashboard Data from Page Component");
+    // console.log(dashboardData.data, "Dashboard Data from Page Component");
 
     return (
         <HydrationBoundary state={dehydrate(queryClient)}>
