@@ -355,15 +355,16 @@ const DataTableFilters = ({
 
                     return (
                         <Popover key={`${filter.id}-${JSON.stringify(filterValue ?? null)}`}>
-                            <PopoverTrigger asChild>
-                                <Button variant="outline" className={triggerClass} disabled={isLoading}>
-                                    {filter.label}
-                                    {activeCount > 0 && (
-                                        <Badge className="h-5 min-w-5 px-1.5" variant="secondary">
-                                            {activeCount}
-                                        </Badge>
-                                    )}
-                                </Button>
+
+                            <PopoverTrigger render={<Button variant="outline" className={triggerClass} disabled={isLoading} />}>
+                                {/* <Button variant="outline" className={triggerClass} disabled={isLoading}> */}
+                                {filter.label}
+                                {activeCount > 0 && (
+                                    <Badge className="h-5 min-w-5 px-1.5" variant="secondary">
+                                        {activeCount}
+                                    </Badge>
+                                )}
+                                {/* </Button> */}
                             </PopoverTrigger>
 
                             <PopoverContent align="start" className="w-80">

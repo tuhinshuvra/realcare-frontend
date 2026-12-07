@@ -2,16 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import DataTableFilters, { DataTableFilterConfig, DataTableFilterValue, DataTableFilterValues, } from "./DataTableFilters";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { PaginationMeta } from "@/types/api.types";
 import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, PaginationState, SortingState, useReactTable } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown, MoreHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import DataTableFilters, {
-    DataTableFilterConfig,
-    DataTableFilterValue,
-    DataTableFilterValues,
-} from "./DataTableFilters";
+import { PaginationMeta } from "@/types/api.types";
 import DataTablePagination from "./DataTablePagination";
 import DataTableSearch from "./DataTableSearch";
 
@@ -76,11 +72,9 @@ const DataTable = <TData,>({ data = [] as TData[], columns, actions, toolbarActi
 
             return (
                 <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant={"ghost"} className="h-8 w-8 p-0">
-                            <span className="sr-only">Open Menu</span>
-                            <MoreHorizontal className="h-4 w-4" />
-                        </Button>
+                    <DropdownMenuTrigger render={<Button variant={"ghost"} className="h-8 w-8 p-0" />}>
+                        <span className="sr-only">Open Menu</span>
+                        <MoreHorizontal className="h-4 w-4" />
                     </DropdownMenuTrigger>
 
                     <DropdownMenuContent align="end">

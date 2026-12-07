@@ -19,8 +19,7 @@ interface UserDropdownProps {
 const UserDropdown = ({ userInfo }: UserDropdownProps) => {
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger
-                render={<Button variant={"outline"} size={"icon"} className="rounded-full" />}>
+            <DropdownMenuTrigger render={<Button variant={"outline"} size={"icon"} className="rounded-full" />}>
                 <span className="text-sm font-semibold">
                     {userInfo.name.charAt(0).toUpperCase()}
                 </span>
